@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR</h1>
+    <p class="sub">Pre-token protocols, ranked by what a launch would be worth if the record stayed as it is. Implied values are this radar's own claim, never a promise that a token issues.</p>
+  </div>
+  <div class="topmeta" id="topmeta"></div>
+</header>
+
+<section class="strip" id="integrity-strip" aria-label="Data integrity"></section>
+
+<section class="audit" id="audit" aria-label="Model audit">
+  <h2>How the value is built — and how far to trust it</h2>
+  <div class="audit-grid" id="audit-grid"></div>
+  <p class="audit-note">Formula, per protocol: implied value = TVL × peer multiple × growth factor × seasoning factor. The peer multiple is the median market-cap/TVL of token-bearing peers in the same category, fitted on this snapshot at run time — never a hardcoded list of names. Growth is the 7-day TVL change clamped to −50%…+100%, weighted 0.4; unreported growth counts as zero. Seasoning rises with days listed, capped at two years; an unknown listing date counts as 0.85. The audit below fits the multiple on one half of the token-bearing peers and scores it on the other half, twice, so the error is measured, not assumed. Token odds are peer records: the share of lookalikes that already record a token. "Records no token" means the snapshot carries no token record — never proof that none exists.</p>
+</section>
+
+<section class="controls" id="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="f-cat" aria-label="Category filter"><option value="">All categories</option></select>
+  <select id="f-chain" aria-label="Chain filter"><option value="">All chains</option></select>
+  <select id="f-verdict" aria-label="Verdict filter">
+    <option value="">All verdicts</option><option>FARM</option><option>WAIT</option><option>SKIP</option>
+  </select>
+  <label class="chk"><input id="f-watch" type="checkbox"> Watchlist only</label>
+  <label class="chk"><input id="f-pre" type="checkbox" checked> Pre-token board</label>
+  <span class="count" id="count"></span>
+</section>
+
+<section id="detail" class="detail" hidden></section>
+
+<main>
+  <table id="board" aria-label="Ranked board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th>Chains</th><th data-sort="tvl_usd">TVL</th><th data-sort="change_7d">7d</th>
+      <th data-sort="age_days">Age</th><th data-sort="odds">Token odds</th>
+      <th data-sort="implied_value_usd">Implied value</th><th data-sort="verdict">Verdict</th><th>Integrity</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a column header to sort. Click a row for the protocol's detail: model breakdown, peer odds, integrity flags and the costed farm plan.</p>
+</main>
+
+<section class="live" id="live">
+  <h2>Already trading — set aside, not ranked</h2>
+  <p>These protocols already record a token, so the board does not rank them. Their market caps are the market's own values, shown for the peer record the model is fitted on.</p>
+  <table id="livetab"><thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>7d</th></tr></thead><tbody id="liverows"></tbody></table>
+</section>
+
+<footer>
+  <p>Source: the sealed snapshot's own record (DefiLlama protocols endpoint, fetch time recorded in the snapshot). Snapshot date and coverage are shown above. Farm plans estimate gas from the protocol's main chain at snapshot time; costs move with the chain. Nothing here is financial advice, and no token launch is predicted.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
